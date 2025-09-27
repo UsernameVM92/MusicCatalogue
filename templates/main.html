@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Головна</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/styles/style.css') }}">
+</head>
+<body>
+    <div style="text-align: center;">
+
+        <h1 style="margin-top: 40px;">Music Catalogue</h1>
+
+        <p style="font-size: 1.2em; margin-top: 20px;">Вітаємо в нашому музичному каталозі!</p>
+        <p style="font-size: 1.1em;">Тут зібрано найрізноманітніші альбоми — від класики до сучасних хітів.</p>
+        <p style="font-size: 1.1em;">Переглядайте рецензії інших користувачів і діліться враженнями.</p>
+        <p style="font-size: 1.1em;">Музика — це емоції, і ми раді, що ви тут! ❤️</p>
+    </div>
+
+    <h2>Останні додані альбоми</h2>
+
+    <div class="albums-grid">
+        {% for album in albums %}
+            <div class="album">
+                <h3 align="center">{{ album.title }}</h3>
+                <p align="center">{{ album.artist.name}}</p>
+                <p>{{ album.genre }} {{ album.year }}</p>
+            </div>
+        {% endfor %}
+    </div>
+
+    <footer>
+        Сайт розроблений Мазуром Володимиром, Владиславом Єршовим та Давиденко Констянтином<br>
+        Контактні дані: <a href="mailto:vovamazur677@gmail.com">vovamazur677@gmail.com</a><br>
+        Всі права не захищені<br>
+        &copy; MUSIC 2025
+    </footer>
+</body>
+</html>

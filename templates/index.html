@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Головна — Музичний каталог</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/styles/style.css') }}">
+</head>
+<body>
+    <div class="top-frame">
+        <strong >🎵 Музичний каталог</strong>
+
+        {% if is_authorized %}
+            <form method="post" action="/logout">
+                <button type="submit">Вийти</button>
+            </form>
+        {% else %}
+            <p><a href="/entrance">Вхід</a> | <a href="/registration">Реєстрація</a></p>
+        {% endif %}
+    </div>
+
+    <div class="sidebar">
+        <a href="{{ url_for('main') }}" target="main">Головна</a>
+        <a href="{{ url_for('all_albums') }}" target="main">Усі альбоми</a>
+        <a href="{{ url_for('reviews') }}" target="main">Рецензії</a>
+    </div>
+
+    <iframe name="main" class="main" src="{{ url_for('main') }}" frameborder="0"></iframe>
+</body>
+</html>

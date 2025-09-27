@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Усі альбоми</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/styles/style.css') }}">
+</head>
+<body>
+    <h2>Усі альбоми</h2>
+
+    <div class="albums-grid">
+        {% for album in albums %}
+            <div class="album">
+                <h3 align="center">{{ album.title }}</h3>
+                <p align="center">{{ album.artist.name}}</p>
+                <p>{{ album.genre }} {{ album.year }}</p>
+                {% if is_authorized %}
+                    <form method="get" action="/add_review">
+                        <input type="hidden" name="album_id" value="{{ album.id }}">
+                        <button class="add-reviews">+ Додати рецензію</button>
+                    </form>
+                {% endif %}
+            </div>
+        {% endfor %}
+    </div>
+    <footer>
+        Сайт розроблений Мазуром Володимиром, Владиславом Єршовим та Давиденко Констянтином<br>
+        Контактні дані: <a href="mailto:vovamazur677@gmail.com">vovamazur677@gmail.com</a><br>
+        Всі права не захищені<br>
+        &copy; MUSIC 2025
+    </footer>
+</body>
+</html>
